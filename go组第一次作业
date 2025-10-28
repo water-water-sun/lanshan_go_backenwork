@@ -1,0 +1,75 @@
+package main
+
+import (
+	"fmt"
+)
+
+func main() {
+	//第零问
+	name := "江海阳"
+	fmt.Println("hello", name)
+	
+
+
+//第一问
+	pi := 3.14
+	r := 5.0
+	var area float64 = pi * r * r
+	fmt.Println(area)
+	
+
+
+//第二问
+	var a int
+	var sum int = 0
+	for a = 1; a < 1000; a++ {
+		sum = sum + a
+	}
+	fmt.Println(sum)
+	
+
+
+
+//第三问
+	fmt.Println("请输入一个整数")
+	var b int
+	fmt.Scanf("%d", &b)
+	b = factorial(b)
+	fmt.Println(b)
+	
+
+
+//第四问
+	var c int
+	fmt.Println("请输入一个整数:")
+	fmt.Scanf("%d", &c)
+	e := 0
+	var total int = 0
+	for ; c != 0; e++ {
+		total = total + c
+		fmt.Println("请输入一个整数:")
+		fmt.Scanf("%d", &c)
+	}
+	d := average(total, e)
+	if d >= 60 {
+		fmt.Printf("平均成绩为%v,成绩合格", d)
+
+	} else {
+		fmt.Printf("平均成绩为%v,成绩不合格", d)
+
+	}
+}
+
+
+func factorial(n int) int {
+	total := 1
+	i := 1
+	for ; i <= n; i++ {
+		total = total * i
+	}
+	return total
+}
+
+func average(count int, sum int) float64 {
+	return float64(count) / float64(sum)
+}
